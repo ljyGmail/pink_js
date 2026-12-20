@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Close Advertisement</title>
+    <style>
+      .box {
+        position: relative;
+        width: 1000px;
+        height: 200px;
+        background-color: pink;
+        margin: 0 auto;
+        margin-top: 100px;
+        text-align: center;
+        line-height: 200px;
+        font-size: 50px;
+        font-weight: bold;
+      }
+
+      .close {
+        position: absolute;
+        top: 10px;
+        right: 20px;
+        width: 20px;
+        height: 20px;
+        background-color: skyblue;
+        line-height: 20px;
+        font-size: 16px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="box">
+      我是广告
+      <div class="close">X</div>
+    </div>
+    <script>
+      const box = document.querySelector(".box");
+      const closeBtn = document.querySelector(".close");
+      closeBtn.addEventListener("click", function () {
+        box.style.display = "none";
+      });
+    </script>
+  </body>
+</html>

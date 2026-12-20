@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Event Listener</title>
+  </head>
+  <body>
+    <button>Click</button>
+    <script>
+      // 需求: 点击按钮，弹出一个对话框
+      // 1. 事件源: 按钮
+      const btn = document.querySelector("button");
+      // 2. 事件类型: 鼠标点击
+      btn.addEventListener("click", function () {
+        // 3. 事件处理程序: 弹出对话框
+        alert("hello");
+      });
+    </script>
+  </body>
+</html>
