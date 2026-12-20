@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Counter Demo</title>
+  </head>
+  <body>
+    <textarea name="" id="" cols="30" rows="10">
+Lorem ipsum dolor sit amet consectetur adipisicing elit.
+Similique dolorum velit magni officiis, expedita ipsa, nulla ut ex,
+provident adipisci minima repellendus vel doloribus sapiente facilis 
+culpa delectus voluptatem atque dolores laudantium eaque aliquam! 
+Fuga aliquam expedita rerum beatae sunt dolores nobis, ratione quam? 
+Voluptatum beatae facilis nulla debitis asperiores adipisci sed corrupti
+repudiandae neque obcaecati animi corporis ipsa reiciendis ex,
+quaerat est facere harum pariatur quo! Voluptas doloribus non tenetur?
+Incidunt accusamus blanditiis consequatur expedita illum beatae?
+Culpa nam ducimus error placeat iure excepturi est iusto consequatur id
+deserunt, ex ab, esse ipsa provident non dicta? Rem consequuntur temporibus
+itaque dolores eaque aut possimus amet libero, totam accusantium cum ut
+in cupiditate recusandae ratione harum iusto excepturi odio atque quasi.
+Eum, dolorum earum. Vero laudantium reiciendis maiores facilis nihil!
+Soluta impedit dolor delectus magnam inventore deserunt obcaecati nulla
+error, explicabo velit totam! Consequuntur architecto ut rerum odio
+commodi, animi nihil hic ex corrupti modi non, molestiae voluptate aut
+nostrum aperiam ad dolorum repellendus at saepe perspiciatis pariatur?
+Repudiandae rerum omnis sunt molestiae autem deserunt inventore quibusdam,
+hic dolorem earum maxime similique veniam aut facere, consequatur dolor odit
+ipsum iste ratione. Perferendis repellendus rerum modi, asperiores laudantium
+sint libero enim necessitatibus pariatur qui! Voluptatibus sit reiciendis
+quidem obcaecati aspernatur eum atque voluptatum eos sequi adipisci laudantium
+dicta ipsam nihil esse consectetur at corporis nulla, optio rem.
+Maxime voluptate quidem rem. Aperiam minus hic tempora quasi ipsum esse
+commodi praesentium eaque itaque exercitationem accusantium veniam dicta
+cupiditate, eius nihil fugiat illum magnam? Fugiat doloremque eum ipsa odio amet,
+rerum asperiores similique quam omnis accusamus soluta voluptatibus!
+Itaque molestiae iure, beatae explicabo veniam ut in? Recusandae perspiciatis
+dolore fugit beatae quod iste harum maiores, voluptate non exercitationem 
+pariatur delectus adipisci iure voluptatibus ratione reprehenderit, illum
+omnis totam ut cumque. Nemo, est reprehenderit?
+</textarea
+    >
+    <br />
+    <button class="btn" disabled>I have read above(60)</button>
+    <script>
+      const btn = document.querySelector(".btn");
+
+      let counter = 5;
+      let n = setInterval(function () {
+        counter--;
+        btn.innerHTML = `I have read above(${counter})`;
+
+        if (counter === 0) {
+          clearInterval(n);
+          btn.disabled = false;
+          btn.innerHTML = "Agreed";
+        }
+      }, 1000);
+    </script>
+  </body>
+</html>

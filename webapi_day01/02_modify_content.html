@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div class="box">Hello HTML</div>
+    <script>
+      // 1. get dom
+      const box = document.querySelector(".box");
+      // 2. modify content, obj.innerText
+      console.log(box.innerText); // get text content
+
+      box.innerText = "Hello CSS";
+      box.innerText = "Hello <strong>CSS</strong>";
+
+      box.innerHTML = "Hello <em>CSS</em>";
+    </script>
+  </body>
+</html>

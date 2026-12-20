@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>年会抽奖案例</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+      }
+      h1 {
+        background-color: orange;
+        text-align: center;
+        color: white;
+        padding: 5px;
+      }
+
+      h1 ~ div {
+        height: 50px;
+        line-height: 50px;
+        padding-left: 20px;
+      }
+
+      .first {
+        font-size: 30px;
+        color: green;
+      }
+      .second {
+        font-size: 20px;
+        color: red;
+      }
+      .third {
+        font-size: 15px;
+        color: gray;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Bonus</h1>
+    <div class="first">一等奖: <span id="one">???</span></div>
+    <div class="second">二等奖: <span id="two">???</span></div>
+    <div class="third">三等奖: <span id="three">???</span></div>
+    <script>
+      // 1. define an array
+      const arr = ["B1A4", "BigBang", "SHINHWA", "HOT", "god", "NRG"];
+      // 2. 抽一等奖
+      // 2.1 get a random index
+      const randomIndex1 = Math.floor(Math.random() * arr.length);
+      console.log(arr[randomIndex1]);
+      // 2.2 get element 'one'
+      const one = document.querySelector("#one");
+      // 2.3 modify one's name
+      one.innerHTML = arr[randomIndex1];
+
+      // 2.4 remove selected element
+      arr.splice(randomIndex1, 1);
+      //   console.log(arr);
+
+      const randomIndex2 = Math.floor(Math.random() * arr.length);
+      console.log(arr[randomIndex2]);
+      const two = document.querySelector("#two");
+      two.innerHTML = arr[randomIndex2];
+      arr.splice(randomIndex2, 1);
+
+      const randomIndex3 = Math.floor(Math.random() * arr.length);
+      console.log(arr[randomIndex3]);
+      const three = document.querySelector("#three");
+      three.innerHTML = arr[randomIndex3];
+    </script>
+  </body>
+</html>

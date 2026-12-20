@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Modify Form Attributes</title>
+  </head>
+  <body>
+    <input type="text" value="Computer" />
+    <input type="checkbox" />
+    <button>Click</button>
+    <script>
+      const uname = document.querySelector("input[type=text]");
+      console.log(uname.value);
+      uname.value = "MacBook Pro";
+
+      console.log(uname.type);
+      uname.type = "password";
+
+      const checkbox = document.querySelector("input[type=checkbox]");
+      console.log(checkbox.checked);
+      checkbox.checked = true;
+
+      const button = document.querySelector("button");
+      console.log(button.disabled);
+      button.disabled = true;
+    </script>
+  </body>
+</html>

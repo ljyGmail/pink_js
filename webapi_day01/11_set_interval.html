@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Set Interval</title>
+  </head>
+  <body>
+    <script>
+      //setInterval(function () {
+      //  console.log("haha");
+      //}, 1000);
+
+      function fn() {
+        console.log("fun");
+      }
+
+      let n = setInterval(fn, 1000);
+      console.log(n);
+
+      clearInterval(n);
+
+      //let m = setInterval(function () {
+      //  console.log("xxx");
+      //}, 2000);
+      //console.log(m);
+    </script>
+  </body>
+</html>

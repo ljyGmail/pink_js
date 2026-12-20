@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Roller</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      .slider {
+        width: 400px;
+        height: 500px;
+        overflow: hidden;
+      }
+
+      .slider-wrapper {
+        width: 100%;
+        height: 400px;
+      }
+
+      .slider-wrapper img {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      .slider-footer {
+        background-color: rgb(100, 67, 68);
+        height: 80px;
+        padding: 12px 12px 0 12px;
+        position: relative;
+      }
+
+      .slider-footer .toggle {
+        position: absolute;
+        right: 0;
+        top: 12px;
+        display: flex;
+      }
+      .slider-footer .toggle button {
+        margin-right: 12px;
+        width: 28px;
+        height: 28px;
+        appearance: none;
+        border: none;
+        background-color: rgba(255, 255, 255, 0.1);
+        color: white;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+      .slider-footer .toggle button:hover {
+        background-color: rgba(255, 255, 255, 0.2);
+      }
+
+      .slider-footer p {
+        margin: 0;
+        color: white;
+        font-size: 18px;
+        margin-top: 10px;
+      }
+
+      .slider-indicator {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        align-items: center;
+      }
+
+      .slider-indicator li {
+        width: 8px;
+        height: 8px;
+        margin: 4px;
+        border-radius: 50%;
+        background-color: white;
+        opacity: 0.4;
+        cursor: pointer;
+      }
+
+      .slider-indicator li.active {
+        width: 12px;
+        height: 12px;
+        opacity: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="slider">
+      <div class="slider-wrapper">
+        <img src="../images/image-01.png" alt="" />
+      </div>
+      <div class="slider-footer">
+        <p>There are various colors.</p>
+        <ul class="slider-indicator">
+          <li></li>
+          <li></li>
+          <li></li>
+          <li></li>
+          <li></li>
+          <li></li>
+        </ul>
+        <div class="toggle">
+          <button class="prev">&lt;</button>
+          <button class="next">&gt;</button>
+        </div>
+      </div>
+    </div>
+    <script>
+      const sliderData = [
+        {
+          url: "../images/image-01.png",
+          title: "There are various colors.",
+          color: "rgb(100, 67, 68)",
+        },
+        {
+          url: "../images/image-02.png",
+          title: "I wanna fly high to the sky.",
+          color: "rgb(43, 35, 26)",
+        },
+        {
+          url: "../images/image-03.png",
+          title: "This is a green plant cactus.",
+          color: "rgb(36, 31, 33)",
+        },
+        {
+          url: "../images/image-04.png",
+          title: "This is iMac and I want to have one.",
+          color: "rgb(139, 98, 66)",
+        },
+        {
+          url: "../images/image-05.png",
+          title: "Sunlight in the blue sky and shine brightly.",
+          color: "rgb(67, 90, 92)",
+        },
+        {
+          url: "../images/image-06.png",
+          title: "I have a dream, a song to sing.",
+          color: "rgb(166, 131, 143)",
+        },
+      ];
+
+      const random = parseInt(Math.random() * sliderData.length);
+      console.log(sliderData[random]);
+      const item = sliderData[random];
+
+      const img = document.querySelector(".slider-wrapper img");
+      img.src = item.url;
+      const p = document.querySelector(".slider-footer > p:first-child");
+      p.innerHTML = item.title;
+
+      // const lis = document.querySelectorAll(".slider-indicator li");
+      // for (let i = 0; i < lis.length; i++) {
+      //   lis[i].classList.remove("active");
+      // }
+      // lis[random].classList.add("active");
+      const li = document.querySelector(
+        `.slider-indicator li:nth-child(${random + 1})`,
+      );
+      li.classList.add("active");
+
+      const sliderFooter = document.querySelector(".slider-footer");
+      sliderFooter.style.backgroundColor = item.color;
+    </script>
+  </body>
+</html>

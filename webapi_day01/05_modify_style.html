@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Modify Style</title>
+    <style>
+      .box {
+        width: 200px;
+        height: 200px;
+        background-color: pink;
+      }
+
+      body {
+        background-image: url(../images/image-01.png);
+        background-repeat: no-repeat;
+        background-size: cover;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="box"></div>
+    <script>
+      const box = document.querySelector(".box");
+      box.style.width = "300px";
+      box.style.backgroundColor = "red";
+      box.style.border = "2px solid blue";
+
+      // 生成指定范围的随机数
+      function getRandom(n, m) {
+        return Math.floor(Math.random() * (m - n + 1)) + n;
+      }
+
+      const random = getRandom(1, 6);
+      document.body.style.backgroundImage = `url(../images/image-0${random}.png)`;
+    </script>
+  </body>
+</html>

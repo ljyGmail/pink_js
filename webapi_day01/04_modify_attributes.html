@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <img src="../images/image-01.png" alt="" />
+    <script>
+      // 1. get img
+      //   const img = document.querySelector("img");
+      //   // 2. modify attr
+      // //   img.src = "../images/image-02.png";
+      //   img.title = "javascript";
+
+      function getRandom(n, m) {
+        return Math.floor(Math.random() * (m - n + 1)) + n;
+      }
+
+      const img = document.querySelector("img");
+      const random = getRandom(1, 6);
+
+      img.src = `../images/image-0${random}.png`;
+    </script>
+  </body>
+</html>

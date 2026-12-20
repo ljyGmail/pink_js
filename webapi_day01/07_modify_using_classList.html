@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Modify using classList</title>
+    <style>
+      .box {
+        width: 200px;
+        height: 200px;
+        color: #333;
+      }
+
+      .active {
+        color: red;
+        background-color: pink;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="box">Hello</div>
+    <script>
+      const box = document.querySelector(".box");
+      box.classList.add("active");
+      box.classList.remove("active");
+
+      box.classList.toggle("active");
+    </script>
+  </body>
+</html>
