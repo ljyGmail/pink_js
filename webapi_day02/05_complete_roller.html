@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Complete Roller</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      .slider {
+        width: 400px;
+        height: 500px;
+        overflow: hidden;
+      }
+
+      .slider-wrapper {
+        width: 100%;
+        height: 400px;
+      }
+
+      .slider-wrapper img {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      .slider-footer {
+        background-color: rgb(100, 67, 68);
+        height: 80px;
+        padding: 12px 12px 0 12px;
+        position: relative;
+      }
+
+      .slider-footer .toggle {
+        position: absolute;
+        right: 0;
+        top: 12px;
+        display: flex;
+      }
+      .slider-footer .toggle button {
+        margin-right: 12px;
+        width: 28px;
+        height: 28px;
+        appearance: none;
+        border: none;
+        background-color: rgba(255, 255, 255, 0.1);
+        color: white;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+      .slider-footer .toggle button:hover {
+        background-color: rgba(255, 255, 255, 0.2);
+      }
+
+      .slider-footer p {
+        margin: 0;
+        color: white;
+        font-size: 18px;
+        margin-top: 10px;
+      }
+
+      .slider-indicator {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        align-items: center;
+      }
+
+      .slider-indicator li {
+        width: 8px;
+        height: 8px;
+        margin: 4px;
+        border-radius: 50%;
+        background-color: white;
+        opacity: 0.4;
+        cursor: pointer;
+      }
+
+      .slider-indicator li.active {
+        width: 12px;
+        height: 12px;
+        opacity: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="slider">
+      <div class="slider-wrapper">
+        <img src="../images/image-01.png" alt="" />
+      </div>
+      <div class="slider-footer">
+        <p>There are various colors.</p>
+        <ul class="slider-indicator">
+          <li class="active"></li>
+          <li></li>
+          <li></li>
+          <li></li>
+          <li></li>
+          <li></li>
+        </ul>
+        <div class="toggle">
+          <button class="prev">&lt;</button>
+          <button class="next">&gt;</button>
+        </div>
+      </div>
+    </div>
+    <script>
+      const sliderData = [
+        {
+          url: "../images/image-01.png",
+          title: "There are various colors.",
+          color: "rgb(100, 67, 68)",
+        },
+        {
+          url: "../images/image-02.png",
+          title: "I wanna fly high to the sky.",
+          color: "rgb(43, 35, 26)",
+        },
+        {
+          url: "../images/image-03.png",
+          title: "This is a green plant cactus.",
+          color: "rgb(36, 31, 33)",
+        },
+        {
+          url: "../images/image-04.png",
+          title: "This is iMac and I want to have one.",
+          color: "rgb(139, 98, 66)",
+        },
+        {
+          url: "../images/image-05.png",
+          title: "Sunlight in the blue sky and shine brightly.",
+          color: "rgb(67, 90, 92)",
+        },
+        {
+          url: "../images/image-06.png",
+          title: "I have a dream, a song to sing.",
+          color: "rgb(166, 131, 143)",
+        },
+      ];
+
+      // 获取元素
+      const img = document.querySelector(".slider-wrapper img");
+      const p = document.querySelector(".slider-footer p");
+      const footer = document.querySelector(".slider-footer");
+
+      // 1. 左侧按钮
+      // 1.1 获取右侧按钮
+      const next = document.querySelector(".next");
+
+      let i = 0;
+      // 1.2 注册点击事件
+      next.addEventListener("click", function () {
+        i++;
+
+        // 1.6 判断条件
+        // if (i >= sliderData.length) {
+        //   i = 0;
+        // }
+        i = i >= sliderData.length ? 0 : i;
+
+        render();
+      });
+
+      // 2 左侧按钮
+      // 2.1 获取左侧按钮
+      const prev = document.querySelector(".prev");
+
+      prev.addEventListener("click", function () {
+        i--;
+        i = i < 0 ? sliderData.length - 1 : i;
+
+        render();
+      });
+
+      function render() {
+        // 渲染对应的数据
+        img.src = sliderData[i].url;
+        p.innerHTML = sliderData[i].title;
+        footer.style.backgroundColor = sliderData[i].color;
+        // 小圆点
+        document
+          .querySelector(".slider-indicator li.active")
+          .classList.remove("active");
+
+        document
+          .querySelector(`.slider-indicator li:nth-child(${i + 1})`)
+          .classList.add("active");
+      }
+
+      // 3. 自动轮播
+      let timerId = setInterval(function () {
+        // 使用JS调用点击事件
+        next.click();
+      }, 1000);
+
+      // 4. 鼠标进入停止自动轮播
+      const slider = document.querySelector(".slider");
+      slider.addEventListener("mouseenter", function () {
+        clearInterval(timerId);
+      });
+
+      slider.addEventListener("mouseleave", function () {
+        clearInterval(timerId);
+
+        timerId = setInterval(function () {
+          next.click();
+        }, 1000);
+      });
+    </script>
+  </body>
+</html>
