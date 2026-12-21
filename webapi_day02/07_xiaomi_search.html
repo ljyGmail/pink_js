@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Xiaomi Search</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      ul {
+        list-style: none;
+      }
+
+      .mi {
+        position: relative;
+        width: 223px;
+        margin: 0 auto;
+        margin-top: 100px;
+      }
+
+      .mi input {
+        width: 223px;
+        height: 48px;
+        padding: 0 10px;
+        font-size: 14px;
+        line-height: 48px;
+        border: 1px solid #e0e0e0;
+        outline: none;
+      }
+
+      .mi .search {
+        border: 1px solid #ff6700;
+      }
+
+      .result-list {
+        position: absolute;
+        left: 0;
+        top: 48px;
+        width: 223px;
+        border: 1px solid #ff6700;
+        border-top: 0;
+        background-color: #fff;
+        display: none; /* 获得焦点时显示，失去焦点时隐藏 */
+      }
+
+      .result-list a {
+        text-decoration: none;
+        color: #424242;
+        font-size: 12px;
+        padding: 6px 15px;
+        display: block;
+      }
+
+      .result-list a:hover {
+        background-color: #eee;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="mi">
+      <input type="search" placeholder="MacBook" />
+      <ul class="result-list">
+        <li><a href="#">PHP</a></li>
+        <li><a href="#">JavaScript</a></li>
+        <li><a href="#">HTML</a></li>
+        <li><a href="#">CSS</a></li>
+        <li><a href="#">Python</a></li>
+        <li><a href="#">Java</a></li>
+      </ul>
+    </div>
+    <script>
+      const input = document.querySelector("[type=search]");
+      const resultList = document.querySelector(".result-list");
+      // console.log(input);
+      input.addEventListener("focus", function () {
+        resultList.style.display = "block";
+        input.classList.add("search");
+      });
+
+      input.addEventListener("blur", function () {
+        resultList.style.display = "none";
+        input.classList.remove("search");
+      });
+    </script>
+  </body>
+</html>
