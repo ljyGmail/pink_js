@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Event Unbind</title>
+  </head>
+  <body>
+    <button>Click</button>
+    <script>
+      const btn = document.querySelector("button");
+      btn.onclick = function () {
+        console.log("clicked");
+        btn.onclick = null;
+      };
+
+      function event_handler() {
+        console.log("clicked");
+      }
+
+      // 事件注册
+      btn.addEventListener("click", event_handler);
+      // 事件解绑
+      btn.removeEventListener("click", event_handler);
+    </script>
+  </body>
+</html>

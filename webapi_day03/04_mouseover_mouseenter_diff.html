@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mouseover Mouseenter Difference</title>
+    <style>
+      .outer {
+        width: 400px;
+        height: 400px;
+        background-color: gray;
+      }
+
+      .inner {
+        width: 100px;
+        height: 100px;
+        background-color: orange;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="outer">
+      <div class="inner">Hello</div>
+    </div>
+    <script>
+      const outer = document.querySelector(".outer");
+      const inner = document.querySelector(".inner");
+      // outer.addEventListener("mouseover", function () {
+      //   console.log("Mouse over");
+      // });
+      // outer.addEventListener("mouseout", function () {
+      //   console.log("Mouse outer");
+      // });
+      outer.addEventListener("mouseenter", function () {
+        console.log("Mouse enter");
+      });
+      outer.addEventListener("mouseleave", function () {
+        console.log("Mouse leave");
+      });
+    </script>
+  </body>
+</html>
