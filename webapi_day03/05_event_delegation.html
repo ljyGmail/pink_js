@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Event Delegation</title>
+  </head>
+  <body>
+    <ul>
+      <li>第1项</li>
+      <li>第2项</li>
+      <li>第3项</li>
+      <li>第4项</li>
+      <li>第5项</li>
+    </ul>
+    <script>
+      // 点击每个li，让被点击的li变成红色
+      // 使用事件委托的方式
+      const ul = document.querySelector("ul");
+
+      ul.addEventListener("click", function (e) {
+        // console.log(e.target);
+        console.log(e);
+        if (e.target.tagName === "LI") {
+          e.target.style.color = "red";
+        }
+      });
+    </script>
+  </body>
+</html>

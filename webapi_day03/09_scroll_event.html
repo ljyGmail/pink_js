@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scroll Event</title>
+    <style>
+      body {
+        height: 3000px;
+        padding-top: 300px;
+      }
+
+      .box {
+        display: none;
+        width: 200px;
+        height: 200px;
+        border: 1px solid black;
+        overflow: scroll;
+        margin: 100px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="box">
+      Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ad alias aperiam
+      facilis, id perspiciatis nobis voluptatem soluta dolorum cupiditate
+      eveniet temporibus aliquid ullam consequuntur enim, inventore voluptatibus
+      vero corporis quam nam. Illum, in. Tempora nostrum unde rerum quisquam?
+      Aspernatur ratione soluta totam, debitis ipsam minus aperiam aliquid
+      mollitia necessitatibus dignissimos?
+    </div>
+    <!-- <button>scroll</button> -->
+    <script>
+      const box = document.querySelector(".box");
+
+      window.addEventListener("scroll", () => {
+        // console.log("Scrolled");
+        // 页面滚动了多少像素
+        const top = document.documentElement.scrollTop; // 获取html标签
+        console.log(top);
+        if (top >= 100) {
+          box.style.display = "block";
+        } else {
+          box.style.display = "none";
+        }
+      });
+
+      box.addEventListener("scroll", () => {
+        console.log("div scroll");
+        console.log(box.scrollTop);
+      });
+
+      // const btn = document.querySelector("button");
+      // btn.addEventListener("click", () => {
+      //   box.scrollTop = 100;
+      // });
+    </script>
+  </body>
+</html>
