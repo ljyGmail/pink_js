@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Date</title>
+    <style>
+      .time {
+        width: 300px;
+        height: 40px;
+        border: 1px solid pink;
+        text-align: center;
+        line-height: 40px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="time"></div>
+    <script>
+      // 获得当前时间
+      const date = new Date();
+      console.log(date);
+      // 获得指定时间
+      const date1 = new Date("2026-12-4 09:34:12");
+      console.log(date1);
+
+      // 日期对象方法
+      console.log(date.getFullYear());
+      console.log(date.getMonth()); // 取值为0 ~ 11
+      console.log(date.getDate());
+      console.log(date.getDay()); // 取值为0 ~ 6
+      console.log(date.getHours());
+      console.log(date.getMinutes());
+      console.log(date.getSeconds());
+
+      function getMyDate() {
+        const date = new Date();
+        let hour = date.getHours();
+        hour = hour < 10 ? "0" + hour : hour;
+        let minute = date.getMinutes();
+        minute = minute < 10 ? "0" + minute : minute;
+        let second = date.getSeconds();
+        second = second < 10 ? "0" + second : second;
+        return `今天是: ${date.getFullYear()}年${date.getMonth() + 1}月${date.getDate()}日 ${hour}:${minute}:${second}`;
+      }
+
+      const time = document.querySelector(".time");
+
+      // time.innerHTML = getMyDate();
+      // setInterval(function () {
+      //   time.innerHTML = getMyDate();
+      // }, 1000);
+
+      time.innerHTML = date.toLocaleString();
+      // time.innerHTML = date.toLocaleDateString();
+      // time.innerHTML = date.toLocaleTimeString();
+      setInterval(function () {
+        time.innerHTML = new Date().toLocaleString();
+        // time.innerHTML = new Date().toLocaleDateString();
+        // time.innerHTML = new Date().toLocaleTimeString();
+      }, 1000);
+    </script>
+  </body>
+</html>

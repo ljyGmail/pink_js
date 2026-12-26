@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Count down</title>
+    <style>
+      .countdown {
+        width: 240px;
+        height: 305px;
+        text-align: center;
+        line-height: 1;
+        color: #fff;
+        background-color: brown;
+        /* background-size: 240px; */
+        /* float: left; */
+        overflow: hidden;
+      }
+
+      .countdown .next {
+        font-size: 16px;
+        margin: 25px 0 14px;
+      }
+
+      .countdown .title {
+        font-size: 33px;
+      }
+
+      .countdown .tips {
+        margin-top: 80px;
+        font-size: 23px;
+      }
+
+      .countdown small {
+        font-size: 17px;
+      }
+
+      .countdown .clock {
+        width: 142px;
+        margin: 18px auto 0;
+        overflow: hidden;
+      }
+
+      .countdown .clock span,
+      .countdown .clock i {
+        display: block;
+        text-align: center;
+        line-height: 34px;
+        font-size: 23px;
+        float: left;
+      }
+
+      .countdown .clock span {
+        width: 34px;
+        height: 34px;
+        border-radius: 2px;
+        background-color: #303430;
+      }
+
+      .countdown .clock i {
+        width: 20px;
+        font-style: normal;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="countdown">
+      <p class="next">
+        今天是<span id="year">2025</span>年 <span id="month">2</span>月<span
+          id="date"
+          >1</span
+        >日
+      </p>
+      <p class="title">下班倒计时</p>
+      <p class="clock">
+        <span id="hours">00</span>
+        <i>:</i>
+        <span id="minutes">25</span>
+        <i>:</i>
+        <span id="seconds">20</span>
+      </p>
+      <p class="tips">23:30:00下课</p>
+    </div>
+    <script>
+      function getDate() {
+        const date = new Date();
+        document.querySelector("#year").innerHTML = date.getFullYear();
+        document.querySelector("#month").innerHTML = date.getMonth() + 1;
+        document.querySelector("#date").innerHTML = date.getDate();
+      }
+
+      getDate();
+      setInterval(getDate(), 1000);
+
+      function getRandomColor(flag = true) {
+        if (flag) {
+          let hexColor = "#";
+          let colorElements = [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f",
+          ];
+
+          for (let i = 0; i < 6; i++) {
+            const randomIndex = Math.floor(
+              Math.random() * colorElements.length,
+            );
+            hexColor += colorElements[randomIndex];
+          }
+          return hexColor;
+        } else {
+          const r = Math.floor(Math.random() * 256);
+          const g = Math.floor(Math.random() * 256);
+          const b = Math.floor(Math.random() * 256);
+          return `rgb(${r},${g},${b})`;
+        }
+      }
+
+      function getCountdown() {
+        // 1. 得到当前的时间戳
+        const now = +new Date();
+        // 2. 得到将来的时间戳
+        const future = +new Date("2026-12-25: 23:30:00");
+
+        const remainSeconds = (future - now) / 1000;
+        // console.log(remainSeconds);
+
+        let hours = parseInt((remainSeconds / 60 / 60) % 24);
+        let minutes = parseInt((remainSeconds / 60) % 60);
+        let seconds = parseInt(remainSeconds % 60);
+        hours = hours < 10 ? "0" + hours : hours;
+        minutes = minutes < 10 ? "0" + minutes : minutes;
+        seconds = seconds < 10 ? "0" + seconds : seconds;
+        // console.log(hours, minutes, seconds);
+
+        document.querySelector("#hours").innerHTML = hours;
+        document.querySelector("#minutes").innerHTML = minutes;
+        document.querySelector("#seconds").innerHTML = seconds;
+      }
+
+      const countdown = document.querySelector(".countdown");
+      countdown.style.backgroundColor = getRandomColor();
+      getCountdown();
+      // 开启定时器
+      setInterval(getCountdown, 1000);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>M Events</title>
+    <style>
+      .box {
+        height: 400px;
+        width: 400px;
+        background-color: orange;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="box">Hello</div>
+    <script>
+      const box = document.querySelector(".box");
+      box.addEventListener("touchstart", () => {
+        console.log("touch start");
+      });
+      box.addEventListener("touchmove", () => {
+        console.log("touch move");
+      });
+      box.addEventListener("touchend", () => {
+        console.log("touch end");
+      });
+    </script>
+  </body>
+</html>
