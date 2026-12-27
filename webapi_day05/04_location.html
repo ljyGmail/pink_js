@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Location</title>
+  </head>
+  <body>
+    <a href="https://www.baidu.com/"
+      >支付成功<span class="seconds">5</span>秒钟后跳转到首页</a
+    >
+
+    <form action="">
+      <input type="text" name="uname" />
+      <input type="password" name="pwd" />
+      <button>提交</button>
+    </form>
+    <a href="#/my">我的</a>
+    <a href="#/friends">关注</a>
+    <a href="#/download">下载</a>
+    <br />
+    <button class="reload">刷新页面</button>
+    <script>
+      console.log(location);
+      console.log(location.href);
+
+      const link = document.querySelector("a");
+
+      let num = 5;
+      // let timerId = setInterval(function () {
+      //   num--;
+      //   link.innerHTML = `支付成功<span class="seconds">${num}</span>秒钟后跳转到首页`;
+      //   if (num == 0) {
+      //     clearInterval(timerId);
+      //     location.href = "https://www.baidu.com/";
+      //   }
+      // }, 1000);
+
+      const links = document.querySelectorAll("[href^='#']");
+      for (let i = 0; i < links.length; i++) {
+        links[i].addEventListener("click", function () {
+          console.log(location.hash);
+        });
+      }
+
+      const reload = document.querySelector(".reload");
+      reload.addEventListener("click", () => {
+        location.reload();
+      });
+    </script>
+  </body>
+</html>
