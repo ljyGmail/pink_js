@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>学生就业统计表</title>
+    <link rel="stylesheet" href="./index.css" />
+  </head>
+  <body>
+    <h1>学生就业统计表</h1>
+    <div class="inputArea">
+      <form action="#" class="info">
+        <input type="text" placeholder="姓名" class="uname" name="uname" />
+        <input type="text" placeholder="年龄" class="age" name="age" />
+        <input type="text" placeholder="薪资" class="salary" name="salary" />
+        <select name="gender" class="gender">
+          <option value="男">男</option>
+          <option value="女">女</option>
+        </select>
+        <select name="city" class="city">
+          <option value="北京">北京</option>
+          <option value="上海">上海</option>
+          <option value="广州">广州</option>
+          <option value="深圳">深圳</option>
+          <option value="铁岭">铁岭</option>
+        </select>
+        <button class="add">添加</button>
+      </form>
+    </div>
+    <div class="totalArea">共有数据<span class="total">0</span>条</div>
+    <div class="tableDataArea">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>姓名</th>
+            <th>年龄</th>
+            <th>性别</th>
+            <th>薪资</th>
+            <th>就业城市</th>
+            <th>录入时间</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!--
+          <tr>
+            <td>1</td>
+            <td>西城男孩</td>
+            <td>23</td>
+            <td>男</td>
+            <td>12000</td>
+            <td>北京</td>
+            <td>2026-12-28 16:24</td>
+            <td>
+              <a href="#">删除</a>
+            </td>
+          </tr>
+        --></tbody>
+      </table>
+    </div>
+    <script>
+      const tbody = document.querySelector(".tableDataArea table tbody");
+      const total = document.querySelector(".totalArea .total");
+
+      const initData = [
+        {
+          stuId: 1,
+          uname: "Westlife",
+          age: 22,
+          gender: "男",
+          salary: 12000,
+          city: "北京",
+          time: "2026. 12. 28. 오후 5:47:33",
+        },
+      ];
+
+      // localStorage.setItem("data", JSON.stringify(initData));
+
+      const dataArr = JSON.parse(localStorage.getItem("data")) || [];
+      // console.log(arr);
+
+      function renderTableData() {
+        tbody.innerHTML = "";
+        const trArr = dataArr.map((ele, index) => {
+          return `<tr>
+            <td>${ele.stuId}</td>
+            <td>${ele.uname}</td>
+            <td>${ele.age}</td>
+            <td>${ele.gender}</td>
+            <td>${ele.salary}</td>
+            <td>${ele.city}</td>
+            <td>${ele.time}</td>
+            <td>
+              <a href="#" data-id=${ele.stuId}>删除</a>
+            </td>
+            </tr>`;
+        });
+
+        tbody.innerHTML = trArr.join("");
+
+        total.innerHTML = trArr.length;
+      }
+
+      renderTableData();
+
+      const info = document.querySelector(".info");
+      const uname = document.querySelector(".uname");
+      const age = document.querySelector(".age");
+      const salary = document.querySelector(".salary");
+      const gender = document.querySelector(".gender");
+      const city = document.querySelector(".city");
+
+      info.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        if (!uname.value || !age.value || !salary.value) {
+          alert("输入内容不能为空!");
+          return;
+        }
+
+        dataArr.push({
+          stuId: dataArr.length + 1,
+          uname: uname.value,
+          age: age.value,
+          gender: gender.value,
+          salary: salary.value,
+          city: city.value,
+          time: new Date().toLocaleString(),
+        });
+
+        localStorage.setItem("data", JSON.stringify(dataArr));
+
+        renderTableData();
+
+        this.reset();
+      });
+
+      tbody.addEventListener("click", function (e) {
+        if (e.target.tagName === "A") {
+          const id = e.target.dataset.id;
+
+          dataArr.splice(id, 1);
+
+          localStorage.setItem("data", JSON.stringify(dataArr));
+          renderTableData();
+        }
+      });
+    </script>
+  </body>
+</html>

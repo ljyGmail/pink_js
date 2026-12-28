@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Local Storage Complex Data Type</title>
+  </head>
+  <body>
+    <script>
+      const person = {
+        uname: "Harry",
+        age: 12,
+        gender: "M",
+      };
+
+      // 存储复杂数据类型 无法直接使用
+      localStorage.setItem("person", person);
+      console.log(localStorage.getItem("person"));
+
+      // 将对象转换为JSON字符串
+      const personJSON = JSON.stringify(person);
+      localStorage.setItem("personJSON", personJSON);
+
+      console.log(localStorage.getItem("personJSON"));
+      console.log(typeof localStorage.getItem("personJSON"));
+      const personStr = localStorage.getItem("personJSON");
+      // 将JSON字符串转换为对象
+      const personObj = JSON.parse(personStr);
+      console.log(personObj.uname, personObj.age, personObj.gender);
+    </script>
+  </body>
+</html>

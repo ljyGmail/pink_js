@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Local Storage</title>
+  </head>
+  <body>
+    <script>
+      // 存储一个名字uname: Harry
+      localStorage.setItem("uname", "Harry");
+
+      // 获取
+      console.log(localStorage.getItem("uname"));
+
+      // 删除
+      // localStorage.removeItem("uname");
+
+      // 如果某个key已经存在，则代表修改
+      localStorage.setItem("uname", "Ron");
+
+      // 存储一个数字
+      localStorage.setItem("age", 18);
+
+      // localStorage只能存储字符串
+      console.log(localStorage.getItem("age"));
+    </script>
+  </body>
+</html>
