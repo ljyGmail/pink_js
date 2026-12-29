@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Predefined Character Class</title>
+  </head>
+  <body>
+    <script>
+      const regex1 = /^\d$/;
+      console.log(regex1.test("9"));
+      console.log(regex1.test("@"));
+
+      const regex2 = /^\w$/;
+      console.log(regex2.test("_"));
+      console.log(regex2.test("@"));
+
+      const regex3 = /^\s$/;
+      console.log(regex3.test(" "));
+      console.log(regex3.test("@"));
+    </script>
+  </body>
+</html>
